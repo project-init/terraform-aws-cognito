@@ -7,6 +7,9 @@ module "cognito" {
   service_name               = "service_name"
   enable_deletion_protection = true
 
+  allow_admin_create_user_only             = true
+  require_verification_before_email_update = true
+
   custom_attributes = [
     {
       data_type = "Boolean"

@@ -21,6 +21,18 @@ resource "aws_cognito_user_pool" "user_pool" {
     case_sensitive = false
   }
 
+  admin_create_user_config {
+    allow_admin_create_user_only = var.allow_admin_create_user_only
+  }
+
+  # Cognito accepts an attribute here only if auto_verified_attributes lists it.
+  dynamic "user_attribute_update_settings" {
+    for_each = var.require_verification_before_email_update ? [1] : []
+    content {
+      attributes_require_verification_before_update = ["email"]
+    }
+  }
+
   schema {
     attribute_data_type = "String"
     name                = "given_name"

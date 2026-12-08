@@ -30,6 +30,18 @@ variable "user_pool_tier" {
   }
 }
 
+variable "allow_admin_create_user_only" {
+  type        = bool
+  default     = false
+  description = "Whether only an administrator can create users. True turns off self sign-up through the SignUp API and managed login; federated sign-in still creates users."
+}
+
+variable "require_verification_before_email_update" {
+  type        = bool
+  default     = false
+  description = "Whether a changed email takes effect only after the user verifies the new address. False applies the new email at once, unverified."
+}
+
 variable "custom_attributes" {
   type = set(object({
     data_type = string
